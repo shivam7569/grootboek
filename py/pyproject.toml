@@ -1,0 +1,34 @@
+[project]
+name = "grootboek-py"
+version = "0.1.0"
+description="The Python half of Grootboek: the AI service, synthetic data and evaluation"
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+]
+
+[dependency-groups]
+dev = [
+    "mypy==2.4.1",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+packages = ["grootboek_py"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

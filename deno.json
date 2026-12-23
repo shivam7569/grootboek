@@ -1,0 +1,24 @@
+{
+    "nodeModulesDir": "auto",
+    "compilerOptions": {
+        "lib": ["deno.window"],
+        "types": ["node"]
+    },
+    "imports": {
+        "zod": "npm:zod@4.6.7",
+        "pg": "npm:pg@8.23.1"
+    },
+    "tasks": {
+        "doctor": "deno run -A --env-file=.env src/cli/doctor.ts",
+        "test": "deno test -A --env-file=.env tests/",
+        "check": "deno fmt --check && deno lint && deno check src/"
+    },
+    "fmt": {
+        "indentWidth": 4,
+        "lineWidth": 100,
+        "exclude": ["generated/", "data/", "py/", "airflow/", "infra/", "infra/node_modules/"]
+    },
+    "lint": {
+        "exclude": ["generated/", "data/", "py/", "airflow/", "infra/"]
+    }
+}

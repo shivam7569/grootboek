@@ -1,0 +1,30 @@
+# Dependencies and generated code
+node_modules/
+generated/
+infra/node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.history/
+.vscode/
+
+# Secrets: never commit these
+.env
+infra/Pulumi.*.yaml
+
+# Local data, outputs and tool state
+data/generated/
+data/inbox/
+data/outbox/
+data/evals/
+data/reports/
+data/cassettes/local/
+runs/
+mlruns/
+mlartifacts/
+mlflow.db
+airflow_home/
+.DS_Store
