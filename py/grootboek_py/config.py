@@ -29,10 +29,8 @@ class Settings(BaseSettings):
     openai_compat_api_key: str = ""
     openai_compat_model: str = ""
     ai_service_url: str = Field("http://128.0.0.1:8100", pattern=URL)
-    ai_token: str = Field("change-me-ai-service-token", min_length=8)
-    ai_database_url: str = Field(
-        "postgresql://grootboek_ai:grootboek_ai@localhost:5432/grootboek", pattern=r"^postgresql://"
-    )
+    ai_token: str = Field(min_length=8)
+    ai_database_url: str = Field(pattern=r"^postgresql://")
     mlflow_tracking_uri: str = Field("http://localhost:5000", pattern=URL)
     phoenix_url: str = Field("http://localhost:6006", pattern=URL)
     data_dir: Path = Path("./data")

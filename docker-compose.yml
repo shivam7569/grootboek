@@ -7,7 +7,7 @@ services:
         container_name: grootboek-postgres
         environment:
             POSTGRES_USER: grootboek
-            POSTGRES_PASSWORD: grootboek
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
             POSTGRES_DB: grootboek
         ports:
             - "127.0.0.1:5432:5432"

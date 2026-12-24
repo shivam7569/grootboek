@@ -95,8 +95,8 @@ report(
     `MLflow at ${cfg.MLFLOW_TRACKING_URI}`,
 );
 report(
-    (await httpOk("http://localhost:8080/api/v2/monitor/health")) ? "PASS" : "WARN",
-    "Airflow at http://localhost:8080",
+    (await httpOk(`${cfg.AIRFLOW_URL}/api/v2/monitor/health`)) ? "PASS" : "WARN",
+    `Airflow at ${cfg.AIRFLOW_URL}`,
 );
 console.log(failures === 0 ? "No failures." : `${failures} failure(s). Fix these first.`);
 Deno.exit(failures === 0 ? 0 : 1);

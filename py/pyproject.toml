@@ -4,6 +4,7 @@ version = "0.1.0"
 description="The Python half of Grootboek: the AI service, synthetic data and evaluation"
 requires-python = ">=3.13"
 dependencies = [
+    "httpx==0.29.0",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.3",
 ]
